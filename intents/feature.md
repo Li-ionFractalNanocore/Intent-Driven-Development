@@ -1,6 +1,6 @@
 # 功能意图
 
-完整功能叙述见 README-proto.md。
+完整功能叙述见 res/README-proto.md。
 实现IDD的完整工作流。
 实现两级调谐的功能。
 一个skill叫/reconcile-intp，一个叫/reconcile-impl。
