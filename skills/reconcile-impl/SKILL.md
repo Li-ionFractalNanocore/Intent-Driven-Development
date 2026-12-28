@@ -1,0 +1,34 @@
+---
+name: reconcile-impl
+description: IDD level-2 reconciliation. Bring the implementation in line with the interpretations and show verification evidence.
+disable-model-invocation: true
+---
+Level-2 reconciliation of Intent-Driven Development (IDD). This skill works from the interpretations alone. Do not consult the intents.
+
+- **Interpretations** are the current specs, behavior cases, and design decisions. The implementation follows them.
+- **Implementation** is everything the interpretations call for: code, tests, docs, and other artifacts.
+- **External files** are material the creator keeps for use as-is, such as a draft or an image. The interpretations say which ones exist and where they live.
+- **Baseline** is the commit each reconciliation level last ran against. It lives in the interpretations' `index.md`, under a `## Reconcile baseline` heading, as one `- key: commit` line per level. This skill reads and writes only the `impl:` line.
+
+## Layout
+
+The project owns its layout. This skill assumes none. If you cannot find the interpretations, ask the creator. Take every other location, the external files, and the scope of reconcile outputs from the interpretations. Files they exclude from reconcile outputs stay untouched.
+
+## Rules
+
+- Read the external files the interpretations name, and never modify them.
+- Change only what drifts from the interpretations.
+- If an interpretation is self-contradictory or infeasible, or its acceptance criteria look questionable, leave that item alone, flag it in the report, and suggest the creator run `/reconcile-intp`.
+- When the round switches tech stack or rebuilds the implementation, check the behavior users already rely on against the interpretations' acceptance cases. In the report, separate changes that come from interpretation changes from things missed in the migration.
+
+## Steps
+
+1. **Scope the round.** If the interpretations have uncommitted changes, ask the creator to commit them, or commit them with consent. Read `impl:` from the baseline. No record means a first run: every interpretation counts as new.
+   Done when: `git diff <impl>..HEAD` over the interpretations and the external files they name (or all of them on a first run) lists this round's changes, ignoring edits to the baseline lines.
+2. **Audit the implementation.** Compare the implementation against this round's changes and the interpretations related to them. Also audit acceptance cases that did not change: code edits, dependency upgrades, and earlier misses cause drift with no interpretation change.
+   Done when: every acceptance case has a verdict of "matches", "drifts", or "cannot verify".
+3. **Fix the drift.** Change only the parts that drift. Hold off on flagged interpretations.
+4. **Verify.** Reproduce the key scenarios with tests, runs, or repeatable manual steps, and confirm existing behavior still works.
+   Done when: every affected acceptance case has verification evidence.
+5. **Record the baseline.** Set `impl:` to the HEAD commit this round was based on. Leave the other lines unchanged.
+6. **Report.** List what is verified, what still drifts, what is unverified, and the interpretations you flagged. Zero changes is a successful reconciliation.
