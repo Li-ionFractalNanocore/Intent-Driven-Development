@@ -56,7 +56,7 @@ Because thinking is incremental, IDD fully accepts ambiguity in intent, and tole
 ## How a development round works
 
 1. **Write down intent.** State the outcome or constraint you want in your own words, without trying to cover everything. Start from any part: functionality, visuals, or technology.
-2. **Fit the current interpretation.** The Agent reads the original words, existing decisions, and the actual product, fills in the necessary details, spells out expected behavior and how it will be checked, and marks which important choices it made on its own.
+2. **Fit the current interpretation.** The Agent reads the original words, existing decisions, and the actual product, fills in the necessary details, and spells out expected behavior and how it will be checked.
 3. **Implement and verify.** The Agent changes the affected parts, reproduces key scenarios, checks existing behavior, and delivers a result you can try along with verification evidence.
 4. **Try it and adjust.** You use the product directly, find what doesn't feel right in real use, and add, tighten, or withdraw intent as needed.
 
@@ -78,7 +78,7 @@ The original statement stays, and the new one narrows the notification scope. Th
 
 > In focus mode, the system pushes notifications only for one-on-one DMs and for group messages that explicitly `@` the current user or directly quote-reply one of their messages. `@everyone` and all other group messages are not pushed.
 
-Even with the intent tightened a step, "direct quote replies also trigger a notification" is still a choice the Agent added on its own to close the logic, and its source should be marked. The Agent then adjusts the notification filtering logic and verifies the result with three kinds of group messages.
+Even with the intent tightened a step, "direct quote replies also trigger a notification" is still a choice the Agent added on its own to close the logic. The Agent then adjusts the notification filtering logic and verifies the result with three kinds of group messages.
 
 | With focus mode on | Expected result |
 | --- | --- |
@@ -101,7 +101,7 @@ To let this kind of iteration carry across sessions, developers, and tech stacks
 The three layers have different responsibilities.
 
 - **Intent keeps the original text and allows ambiguity and revision.** The Agent can build indexes, categories, and links, but must not rewrite the original wording with its own summaries or inferences. The creator can add to, qualify, or even overturn earlier ideas with new intent at any time. The original words are kept, but requirements that have been withdrawn or superseded no longer constrain the product.
-- **Interpretation is an intermediate state and accepts drastic rewrites.** Traditional practice often treats the spec as the source of truth, which makes people wary of changing it. IDD moves specs, behavior cases, and architecture decisions into an intermediate form that connects intent and code. When intent changes or a different fit is needed, the interpretation can be heavily rewritten or rebuilt from scratch. The Agent should mark the source of important decisions in it, and say plainly when the evidence is insufficient to decide.
+- **Interpretation is an intermediate state and accepts drastic rewrites.** Traditional practice often treats the spec as the source of truth, which makes people wary of changing it. IDD moves specs, behavior cases, and architecture decisions into an intermediate form that connects intent and code. When intent changes or a different fit is needed, the interpretation can be heavily rewritten or rebuilt from scratch.
 - **Implementation is subject to verification.** Check product behavior with run results, tests, or reproducible steps. On delivery, state what has been verified, what still deviates, and what hasn't been verified yet.
 
 I³ describes the relationships among these kinds of information. A project can keep its existing directory layout, document formats, and testing methods. If a few lines are enough for the next developer to take over, write a few lines.
