@@ -5,6 +5,12 @@
 ## 文件格式
 
 - 每个 skill 一个 `SKILL.md`，带 YAML frontmatter：`name`（不带斜杠的 skill 名）、`description`（一句话用途）、`disable-model-invocation: true`（只在创作者显式调用时运行，Agent 不会自行触发调谐，也不会把对话中的话自行写进意图）。
+- 兼容 Codex（S-7，意图）。Codex 要求 `SKILL.md` 带 `name`（不超过 64 个字符）和 `description`，忽略其他 frontmatter 字段，所以上面的 frontmatter 原样保留。Codex 不认 `disable-model-invocation`，它的对应设置在可选文件 `agents/openai.yaml` 中，因此每个 skill 目录再带一个 `agents/openai.yaml`，内容只有：
+  ```yaml
+  policy:
+    allow_implicit_invocation: false
+  ```
+  这样 Codex 和其他 Agent 都只在显式调用时运行这些 skill。依据：Codex 文档（developers.openai.com/codex/skills）和 `openai/codex` 源码 `codex-rs/skills/src/parser.rs`、`metadata.rs`。
 - 正文是给执行 Agent 的指令：先定义术语，再写规则，再写编号步骤。每个关键步骤带一句 “Done when:” 完成标准。
 - 正文用英文写（S-2）。除 S-4 的默认值外，不引用任何路径（S-3、S-4）。
 
@@ -75,4 +81,4 @@
 
 ## /idd-help 内容
 
-正文内嵌一份 IDD 简介：I³ 三层及各自规则、意图是主张而非疑问、一轮开发的四步（写意图或用 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验）、四个 skill 的使用时机、基线的作用和默认位置、默认目录、零改动即成功、其余布局规则写进意图并可以覆盖默认值（H-1 至 H-4）。介绍当前项目状态时，查看项目的意图位置和两处基线（或诠释覆盖后的位置）。
+正文内嵌一份 IDD 简介：I³ 三层及各自规则、意图是主张而非疑问、一轮开发的四步（写意图或用 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验）、四个 skill 的使用时机、基线的作用和默认位置、默认目录、零改动即成功、其余布局规则写进意图并可以覆盖默认值、调用写法因 Agent 而异（例如 Codex 用 `$`）（H-1 至 H-5）。介绍当前项目状态时，查看项目的意图位置和两处基线（或诠释覆盖后的位置）。

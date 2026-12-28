@@ -12,6 +12,7 @@
 | S-4 | skill 不固定任何目录内部布局，只内置下表的默认文件夹和文件。默认值在使用项目没有指定时静默使用，不询问创作者；使用项目的意图或创作者的要求可以覆盖任何一项。意图中的布局要求和覆盖经 `/reconcile-intp` 写进诠释，`/reconcile-impl` 从诠释读取。 |
 | S-5 | skill 体现 [核心边界](concept.md#核心边界) 的全部规则。 |
 | S-6 | 两级调谐都能读取创作者指定的外部文件：放在意图之外、需要原样使用的素材，例如原稿、图片。skill 不假定它们的位置（S-4）：由意图指定，经 `/reconcile-intp` 写进诠释，`/reconcile-impl` 从诠释读取。两级调谐都只读不改这些文件（Agent 的决定：它们是创作者提供的原样素材）。 |
+| S-7 | skill 兼容 Codex 的 skill 格式（意图）：Codex 能发现、加载并显式调用全部四个 skill。具体做法见 [Skill 设计](../design/skills.md#文件格式)。 |
 
 S-4 的默认值（意图）：
 
@@ -66,6 +67,7 @@ S-4 的默认值（意图）：
 | H-2 | 解释内容写在 skill 内部，不依赖外部文档（S-3）。 |
 | H-3 | 用创作者的对话语言解释；创作者问了具体问题时先回答问题。 |
 | H-4 | 说明 S-4 的默认位置，以及其余布局规则应写进意图、意图可以覆盖默认值。 |
+| H-5 | 说明 skill 的调用写法因 Agent 而异，例如 `/reconcile-intp`，Codex 中写 `$reconcile-intp`（Agent 的决定，配合 S-7）。 |
 
 ## /add-intent
 
@@ -102,3 +104,5 @@ S-4 的默认值（意图）：
 | A-16 | 运行 `/add-intent`，只给出一个问题 | 不写入意图，给出几种方案，提示可以写成主张。 |
 | A-17 | 在没有任何意图的项目中运行 `/add-intent` | 不询问目录，静默创建 `intents/`，逐字写入原文，并建立索引。 |
 | A-18 | 检查 `/add-intent` 写入后的 diff | 意图目录中只有新增的原文和索引项，已有陈述一字未动。 |
+| A-19 | 检查每个 skill 目录 | `SKILL.md` 的 frontmatter 有 `name`（不超过 64 个字符，与目录名一致）和 `description`；有 `agents/openai.yaml`，其中 `policy.allow_implicit_invocation: false`。 |
+| A-20 | 把 skills 安装到一个项目的 `.agents/skills/`，在 Codex 中查看可用 skill 并输入 `$idd-help` | 四个 skill 都被列出，`$idd-help` 正常运行；Codex 不会在未显式调用时自行触发它们。 |

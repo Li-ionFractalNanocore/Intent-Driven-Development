@@ -15,13 +15,15 @@
 | `interpretations/design/` | 设计：布局、skill 结构等决定。 | 现有布局 |
 | `index.md` | 项目根目录，`impl:` 基线。 | 意图（`/reconcile-impl` 基线的默认位置） |
 | `skills/<skill 名>/SKILL.md` | 四个 skill 的源文件，位于项目根目录的 `skills/`。 | 意图要求放到项目的 `skills/` 目录；一个 skill 一个目录是 Agent 的决定 |
+| `skills/<skill 名>/agents/openai.yaml` | Codex 的调用策略，关闭隐式调用。 | 意图要求兼容 Codex 的 skill 格式；用这个文件是 Agent 的决定，见 [Skill 设计](skills.md#文件格式) |
 | `README.md`、`README.en.md` | 仓库根目录的中英文 README。 | 意图要求生成；放在根目录是 Agent 的决定 |
+| `LICENSE` | 许可证。 | 意图：不在 IDD 管理范围 |
 
 ## 调谐产物范围
 
 `/reconcile-impl` 的产物：
 
-- `skills/` 下的四个 skill；
+- `skills/` 下的四个 skill，每个包括 `SKILL.md` 和 `agents/openai.yaml`；
 - 根目录的 `README.md` 和 `README.en.md`；
 - 根目录 `index.md` 中的 `impl:` 基线。
 
@@ -29,12 +31,9 @@
 
 - `intents/` 下的全部文件；
 - `res/` 下的全部文件。意图允许两级调谐读取这些外部文件；只读不改是 Agent 的决定（S-6）。`/reconcile-impl` 读取 `res/README-proto.md` 作为 README 素材，见 [文档需求](../requirements/docs.md)；
-- `interpretations/` 下的文件，下面的一次性迁移除外；
+- `interpretations/` 下的文件；
+- `LICENSE`。意图规定它不在 IDD 管理范围：它不是意图、诠释或调谐产物，两级调谐不生成、不修改它，也不把它算进 diff；README 不为它设要求（不计入 diff 和 README 不涉及它是 Agent 的决定）；
 - `.agents/` 目录。它被 `.gitignore` 忽略，是创作者本地安装 skill 的位置，由创作者自行管理（例如链接到 `skills/`）。这条范围划分是 Agent 的决定。
-
-## 一次性迁移
-
-`impl:` 基线原来记在 `interpretations/index.md`。下一次 `/reconcile-impl` 在根目录 `index.md` 还没有基线时，以 `interpretations/index.md` 中的 `impl:` 行作为上次基线，本轮结束时把新基线写进根目录 `index.md`，并删除 `interpretations/index.md` 中的 `impl:` 行。迁移完成后本节可以删除。这是 Agent 的决定，只适用于本仓库，不写进 skill。
 
 ## Agent 决定
 
