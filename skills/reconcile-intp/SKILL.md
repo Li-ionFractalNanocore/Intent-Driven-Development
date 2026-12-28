@@ -3,19 +3,28 @@ name: reconcile-intp
 description: IDD level-1 reconciliation. Resolve contradictions in the intents, then update the interpretations to match what changed in the intents.
 disable-model-invocation: true
 ---
+
 Level-1 reconciliation of Intent-Driven Development (IDD).
 
 - **Intents** are the creator's own words. They are the only hard rule.
 - **Interpretations** are what you derive from the intents: specs, behavior cases, design decisions. They can be rewritten heavily. `/reconcile-impl` works from the interpretations alone, so they must carry everything the implementation needs from the intents.
 - **External files** are material the creator keeps outside the intents for use as-is, such as a draft or an image. The intents say where they live. An intent may hand content to an external file by reference, for example "the full feature description is in that file".
-- **Baseline** is the commit each reconciliation level last ran against. It lives in the interpretations' `index.md`, under a `## Reconcile baseline` heading, as one `- key: commit` line per level. This skill reads and writes only the `intp:` line.
+- **Baseline** is the commit each reconciliation level last ran against, recorded under a `## Reconcile baseline` heading as a `- key: commit` line. This skill reads and writes only the `intp:` line.
+- **Defaults** are the locations below. Use them silently, without asking the creator. The project's intents or the creator's request can override any of them.
+
+## Defaults
+
+- intents: `intents/` at the project root
+- interpretations: `interpretations/` at the project root
+- `intp:` baseline: `index.md` in the interpretations directory
+- `impl:` baseline: `index.md` at the project root
 
 ## Layout
 
-The project owns its layout. This skill assumes none.
+The skill fixes nothing beyond the defaults. The project owns the rest of its layout.
 
-- **Intents**: find where the project keeps them. If you cannot tell, ask the creator.
-- **Everything else** (where interpretations live, how they are organized, where external files live, where each artifact goes, which files are reconcile outputs): follow the intents. Where the intents are silent, keep the existing layout. Where nothing exists yet, choose a layout and record it in the interpretations as your own decision, open to change.
+- **Intents**: look in the default location first. If it does not exist, look for other clues, such as an intents location recorded in the interpretations or files in the project that are plainly intents. If you still cannot tell, ask the creator.
+- **Everything else** (overrides of the defaults, how intents and interpretations are organized, where external files live, where each artifact goes, which files are reconcile outputs): follow the intents. Where the intents are silent, keep the existing layout. Where nothing exists yet, choose and record the choice in the interpretations as your own decision, open to change.
 
 ## Rules
 
@@ -27,11 +36,11 @@ The project owns its layout. This skill assumes none.
 
 ## Steps
 
-1. **Fix the baseline.** If the intents have uncommitted changes, ask the creator to commit them, or commit them with consent. Read `intp:` from the baseline. No record means a first run: every intent counts as new.
+1. **Fix the baseline.** If the intents have uncommitted changes, ask the creator to commit them, or commit them with consent. Read `intp:` from its baseline file. No record means a first run: every intent counts as new.
    Done when: `git diff <intp>..HEAD` over the intents and the external files they reference (or all of them on a first run) lists this round's intent changes. A change to a referenced external file counts as an intent change.
 2. **Hunt contradictions.** Read all the intents, including content they hand to external files. Check each change against every other statement, including conflicts that only surface in a specific scenario. For each contradiction, quote both statements, list the plausible rulings, and ask the creator to choose. Wait for the answers before moving on. Write each confirmed ruling into the intents as new wording, commit it, then rerun this step.
    Done when: every contradiction has been ruled on or withdrawn by the creator, and you settled none of them yourself.
 3. **Update the interpretations.** Take each intent change in turn (added, modified, removed), find the interpretations it affects, and rewrite them. Keep decisions that still hold as they are. Consult the current implementation so behavior users already rely on changes only for a reason. Then check every interpretation for drift, even when no intent changed: content that conflicts with the current intents, or a choice of yours presented as the creator's requirement. Correct the attribution where you find it.
-   Done when: every intent change maps to an interpretation edit or an explicit "no change needed", no interpretation conflicts with the current intents, and every layout and output-scope rule in the intents, including the location of each external file, appears in the interpretations.
-4. **Record the baseline.** Set `intp:` to the HEAD commit after steps 1 and 2. If the interpretations have no `index.md` or no baseline section yet, create it. Leave the other lines unchanged. Offer to commit the interpretations, baseline included.
+   Done when: every intent change maps to an interpretation edit or an explicit "no change needed", no interpretation conflicts with the current intents, and every layout and output-scope rule in the intents appears in the interpretations, including each override of the defaults and the location of each external file.
+4. **Record the baseline.** Set `intp:` to the HEAD commit after steps 1 and 2. Create the baseline file or its baseline section if missing. Change only that section and leave the rest of the file alone. Offer to commit the interpretations, baseline included.
 5. **Report.** List this round's intent changes, the contradictions the creator ruled on, the interpretation edits, and what `/reconcile-impl` needs to follow up on. Zero changes is a successful reconciliation.

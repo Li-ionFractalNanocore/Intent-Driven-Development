@@ -3,7 +3,8 @@ name: idd-help
 description: Explain the Intent-Driven Development (IDD) workflow and how to use the IDD skills.
 disable-model-invocation: true
 ---
-Explain IDD to the creator in their conversational language. If they asked a specific question, answer that first and keep the rest short. Draw on the reference below. To describe the current project's state, look at the project: where its intents live, and whether the interpretations' `index.md` records `intp:` and `impl:` baselines.
+
+Explain IDD to the creator in their conversational language. If they asked a specific question, answer that first and keep the rest short. Draw on the reference below. To describe the current project's state, look at the project: where its intents live, and whether the `intp:` and `impl:` baselines are recorded, in their default files or wherever the interpretations moved them.
 
 ## IDD in brief
 
@@ -23,7 +24,7 @@ An intent is an assertion, not a question. When the creator asks a question, the
 
 ## One round
 
-1. **Write intents.** State the outcome or constraint in your own words. Any part of the product works as a starting point: behavior, look, or technology.
+1. **Write intents.** State the outcome or constraint in your own words, either by editing the intents directly or with `/add-intent`. Any part of the product works as a starting point: behavior, look, or technology.
 2. **Run `/reconcile-intp`.** The agent hunts contradictions among the intents and asks you to rule on each one, then updates the interpretations to match what changed in the intents since the last run.
 3. **Run `/reconcile-impl`.** Working from the interpretations alone, the agent brings the implementation in line with them and shows verification evidence.
 4. **Try the product.** Add, tighten, or withdraw intents based on what you find, then start the next round.
@@ -32,10 +33,20 @@ An intent is an assertion, not a question. When the creator asks a question, the
 
 | Skill | Use it when |
 | --- | --- |
+| `/add-intent` | You want to state an intent and let the agent file it verbatim in the right place. |
 | `/reconcile-intp` | The intents changed, or you suspect the interpretations drifted from them. |
 | `/reconcile-impl` | The interpretations changed, or you suspect the product drifted from them. |
 | `/idd-help` | You want this explanation again. |
 
-Each level records the commit it last reconciled against (`intp:` and `impl:`) in the interpretations' `index.md`, so the next run looks only at what changed since then. Either level can run on its own and still catch latent drift. Zero changes is a successful reconciliation.
+Each level records the commit it last reconciled against, so the next run looks only at what changed since then. Either level can run on its own and still catch latent drift. Zero changes is a successful reconciliation.
 
-The skills assume no directory layout. Put layout rules in your intents, for example where interpretations live, where external files such as drafts or images live, or which files reconciliation must leave alone. `/reconcile-intp` carries them into the interpretations, where `/reconcile-impl` reads them. Both levels read external files and never modify them.
+## Defaults
+
+The skills use these locations silently, without asking:
+
+- intents: `intents/` at the project root
+- interpretations: `interpretations/` at the project root
+- `intp:` baseline: `index.md` in the interpretations directory
+- `impl:` baseline: `index.md` at the project root
+
+Nothing else is fixed. Put other layout rules in your intents, for example how intents and interpretations are organized, where external files such as drafts or images live, or which files reconciliation must leave alone. Your intents can also override any default. `/reconcile-intp` carries these rules into the interpretations, where `/reconcile-impl` reads them. Both levels read external files and never modify them.
