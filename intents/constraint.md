@@ -10,3 +10,4 @@ skill用英文写。
 
 intents默认目录intents/，interpretations默认目录interpretations/。
 interpretations里按照传统开发的docs布局，应该是完整自包含的，可以完整讲述这个工具的意图。
+LICENSE文件不在IDD管理范围。
