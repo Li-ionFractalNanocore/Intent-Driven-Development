@@ -5,9 +5,10 @@
 实现两级调谐的功能。
 一个skill叫/reconcile-intp，一个叫/reconcile-impl。
 /reconcile-intp会先检查intents中的矛盾点，确定矛盾点都澄清并排除后再进行下一步。
-/reconcile-intp需要对比上一次调谐后intens的变化，再根据变化调整interpretations中的内容。我觉得应该需要记录上次调谐时的commit id。我建议这个固定index.md中记录。
+/reconcile-intp需要对比上一次调谐后intens的变化，再根据变化调整interpretations中的内容。我觉得应该需要记录上次调谐时的commit id。
 /reconcile-impl的处理对象是interpretations中的内容，不需要考虑intents。
+/reconcile-intp的基线固定在interpretations的目录中的index.md文件记录。/reconcile-impl的固定在项目目录的index.md文件记录。这两个作为默认位置，用户指定可以覆盖。
 /idd-help解释idd的流程和这套skill的用法。
-skills里不涉及具体的目录布局，布局的限制应该由intents提出。
+skills里不涉及具体的目录内部布局，布局的要求应该由intents提出。除了我们默认的文件夹和文件。默认值让用户在没有指定具体目录时有一个静默的选择，不必频繁被打扰。默认值可以被用户的要求覆盖。
 有些文件会跨越两级调谐，比如需要原样使用的原稿、图片，素材直接放到intents不一定合适，所以我们保留两级调谐读使用者指定的外部文件的能力。例如目前项目中的res目录中的文件。
 /add-intent，这个技能负责向intents中添加intent，做到保持用户原文但是可以帮用户找合适的位置，并维持索引结构。
