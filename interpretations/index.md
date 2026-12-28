@@ -16,12 +16,13 @@
 
 | 意图文件 | 对应诠释 |
 | --- | --- |
-| `intents/README-proto.md` | requirements/concept.md；requirements/skills.md（S-5、P-*、M-*、H-*）；requirements/docs.md（D-4） |
-| `intents/feature.md` | requirements/skills.md；design/skills.md |
+| `res/README-proto.md`（`feature.md`、`docs.md` 引用） | requirements/concept.md；requirements/skills.md（S-5、P-*、M-*、H-*）；requirements/docs.md（D-4） |
+| `intents/feature.md` | requirements/skills.md（含 S-6）；design/skills.md；design/layout.md（`res/`） |
 | `intents/tech.md` | requirements/skills.md（S-1） |
 | `intents/constraint.md` | requirements/skills.md（S-2、S-3）；design/layout.md |
 | `intents/docs.md` | requirements/docs.md；design/layout.md |
 
 ## Reconcile baseline
 
-- intp: 1567ed92e8531a157d004aa12689810155b95b84
+- intp: c5de4c1d6790cf33431019737a27f9b493860404
+- impl: 87617655f578aebf02b120932dbac22daa6613ab
