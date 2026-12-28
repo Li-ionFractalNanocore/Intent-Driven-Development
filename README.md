@@ -200,3 +200,24 @@ flowchart TD
 两级都可以独立执行。即使意图没有变化，也能发现潜伏的偏差。产品已经符合要求时，**零改动也是一次成功的调谐。**
 
 日常调谐默认以已有诠释和实际行为为锚点做增量演进；而当更换开发方法、切换技术栈或决定推倒重建时，调谐同样可以用来核对用户已经依赖的行为——清晰区分哪些变化来自新的意图，哪些只是迁移过程中的遗漏。
+
+## 安装与使用
+
+**安装**：在项目根目录运行以下命令，把四个 skill 安装到当前项目：
+
+```bash
+npx skills add Li-ionFractalNanocore/Intent-Driven-Development
+```
+
+加 `-g` 可安装到用户全局。`npx skills` 需要 Node.js 22.20 或更高版本，支持 Claude Code、Codex 等多种 Agent。
+
+**使用**：按一轮开发的顺序进行：
+
+1. 用 `/add-intent` 写下意图并提交；
+2. 运行 `/reconcile-intp`，让诠释跟上意图的变化；
+3. 运行 `/reconcile-impl`，让实现跟上诠释的变化；
+4. 体验产品，再写下新的意图，进入下一轮。
+
+`/idd-help` 随时可以解释整个流程。不同 Agent 的调用写法不同，例如在 Codex 中写 `$add-intent`。
+
+**默认位置**：意图放在 `intents/`，诠释放在 `interpretations/`，`intp:` 基线记在 `interpretations/index.md`，`impl:` 基线记在项目根目录的 `index.md`；这些默认值都可以在意图中覆盖。

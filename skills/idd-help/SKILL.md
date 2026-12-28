@@ -38,6 +38,8 @@ An intent is an assertion, not a question. When the creator asks a question, the
 | `/reconcile-impl` | The interpretations changed, or you suspect the product drifted from them. |
 | `/idd-help` | You want this explanation again. |
 
+How you invoke a skill depends on your agent: `/reconcile-intp` in Claude Code, `$reconcile-intp` in Codex.
+
 Each level records the commit it last reconciled against, so the next run looks only at what changed since then. Either level can run on its own and still catch latent drift. Zero changes is a successful reconciliation.
 
 ## Defaults

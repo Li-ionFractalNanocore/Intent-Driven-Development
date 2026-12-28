@@ -200,3 +200,24 @@ flowchart TD
 Each level can run on its own. Even when the intent hasn't changed, they can surface latent drift. When the product already meets the requirements, **zero changes is also a successful reconciliation.**
 
 Day-to-day reconciliation by default evolves incrementally, anchored on the existing interpretation and actual behavior; and when you switch development methods, change tech stacks, or decide to rebuild from scratch, reconciliation can likewise check the behavior users already depend on—clearly separating which changes come from new intent and which are just omissions made during migration.
+
+## Installation and usage
+
+**Installation**: run the following command in your project root to install the four skills into the current project:
+
+```bash
+npx skills add Li-ionFractalNanocore/Intent-Driven-Development
+```
+
+Add `-g` to install them globally for your user. `npx skills` requires Node.js 22.20 or later and supports Claude Code, Codex, and other agents.
+
+**Usage**: follow the order of one development round:
+
+1. Write intents with `/add-intent` and commit them;
+2. Run `/reconcile-intp` to bring the interpretations in line with the changed intents;
+3. Run `/reconcile-impl` to bring the implementation in line with the changed interpretations;
+4. Try the product, then write new intents for the next round.
+
+`/idd-help` explains the whole workflow at any time. Invocation syntax differs between agents; in Codex, for example, you write `$add-intent`.
+
+**Default locations**: intents live in `intents/`, interpretations in `interpretations/`, the `intp:` baseline in `interpretations/index.md`, and the `impl:` baseline in `index.md` at the project root; your intents can override any of these defaults.
