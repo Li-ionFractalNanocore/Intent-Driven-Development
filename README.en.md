@@ -100,7 +100,7 @@ To let this kind of iteration carry across sessions, developers, and tech stacks
 
 The three layers have different responsibilities.
 
-- **Intent keeps the original text and allows ambiguity and revision.** The Agent can build indexes, categories, and links, but must not rewrite the original wording with its own summaries or inferences. The creator can add to, qualify, or even overturn earlier ideas with new intent at any time. The original words are kept, but requirements that have been withdrawn or superseded no longer constrain the product.
+- **Intent keeps the original text and allows ambiguity and revision.** The Agent can build indexes, categories, and links, but must not rewrite the original wording with its own summaries or inferences. The creator can add to, qualify, or even overturn earlier ideas with new intent at any time.
 - **Interpretation is an intermediate state and accepts drastic rewrites.** Traditional practice often treats the spec as the source of truth, which makes people wary of changing it. IDD moves specs, behavior cases, and architecture decisions into an intermediate form that connects intent and code. When intent changes or a different fit is needed, the interpretation can be heavily rewritten or rebuilt from scratch.
 - **Implementation is subject to verification.** Check product behavior with run results, tests, or reproducible steps. On delivery, state what has been verified, what still deviates, and what hasn't been verified yet.
 
