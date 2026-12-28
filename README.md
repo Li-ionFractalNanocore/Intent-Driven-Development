@@ -1,5 +1,7 @@
 # Intent-Driven Development
 
+**简体中文** | [English](./README.en.md)
+
 **意图驱动开发（IDD）**
 
 > 我只描述我想要的结果，Agent 负责把它做出来。我体验后更新我的描述。
