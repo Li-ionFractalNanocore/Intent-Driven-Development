@@ -221,3 +221,7 @@ npx skills add Li-ionFractalNanocore/Intent-Driven-Development
 `/idd-help` 随时可以解释整个流程。不同 Agent 的调用写法不同，例如在 Codex 中写 `$add-intent`。
 
 **默认位置**：意图放在 `intents/`，诠释放在 `interpretations/`，`intp:` 基线记在 `interpretations/index.md`，`impl:` 基线记在项目根目录的 `index.md`；这些默认值都可以在意图中覆盖。
+
+## 许可证
+
+本项目采用 MIT 许可证，详见 [LICENSE](./LICENSE)。

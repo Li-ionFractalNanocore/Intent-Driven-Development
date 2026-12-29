@@ -221,3 +221,7 @@ Add `-g` to install them globally for your user. `npx skills` requires Node.js 2
 `/idd-help` explains the whole workflow at any time. Invocation syntax differs between agents; in Codex, for example, you write `$add-intent`.
 
 **Default locations**: intents live in `intents/`, interpretations in `interpretations/`, the `intp:` baseline in `interpretations/index.md`, and the `impl:` baseline in `index.md` at the project root; your intents can override any of these defaults.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE).

@@ -33,8 +33,8 @@ An intent is an assertion, not a question. When the creator asks a question, the
 
 | Skill | Use it when |
 | --- | --- |
-| `/add-intent` | You want to state an intent and let the agent file it verbatim in the right place. |
-| `/imagine` | You have not worked out what you want yet and would like the agent to guide you in picturing the product, then record your own words as intents. |
+| `/add-intent` | You want to record an intent. The agent helps you put it into a sentence that can be recorded, by suggesting how to say it or offering options, then files your words verbatim. |
+| `/imagine` | You have not worked out what you want yet. The agent walks you through imagining the product's behavior and form, then records several of your statements as intents. |
 | `/reconcile-intp` | The intents changed, or you suspect the interpretations drifted from them. |
 | `/reconcile-impl` | The interpretations changed, or you suspect the product drifted from them. |
 | `/idd-help` | You want this explanation again. |
