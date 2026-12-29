@@ -32,7 +32,7 @@
 - `intents/` 下的全部文件；
 - `res/` 下的全部文件。意图允许两级调谐读取这些外部文件；只读不改是 Agent 的决定（S-6）。`/reconcile-impl` 读取 `res/README-proto.md` 作为 README 素材，见 [文档需求](../requirements/docs.md)；
 - `interpretations/` 下的文件；
-- `LICENSE`。意图规定它不在 IDD 管理范围：它不是意图、诠释或调谐产物，两级调谐不生成、不修改它，也不把它算进 diff；README 不为它设要求（不计入 diff 和 README 不涉及它是 Agent 的决定）；
+- `LICENSE`。意图规定它不在 IDD 管理范围：它不是意图、诠释或调谐产物，两级调谐不生成、不修改它，也不把它算进 diff（不计入 diff 是 Agent 的决定）。意图另外要求 README 最后加 LICENSE 的说明：README 描述并链接它，不改变它在管理范围外的地位，见 [文档需求](../requirements/docs.md)；
 - `.agents/` 目录。它被 `.gitignore` 忽略，是创作者本地安装 skill 的位置，由创作者自行管理（例如链接到 `skills/`）。这条范围划分是 Agent 的决定。
 
 ## Agent 决定
