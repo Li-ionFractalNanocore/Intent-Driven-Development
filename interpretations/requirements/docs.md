@@ -17,7 +17,7 @@
 ## 安装与使用一节（Agent 的决定）
 内容依据 [Skill 需求](skills.md) 和 [Skill 设计](../design/skills.md)，保持简短：
 - **安装**：给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，安装到当前项目；加 `-g` 安装到用户全局。注明需要 Node.js（`npx skills` 要求 22.20 或更高版本），以及它支持 Claude Code、Codex 等多种 Agent。
-- **使用**：按一轮开发的顺序列出四步：用 `/add-intent` 写下意图并提交，运行 `/reconcile-intp`，运行 `/reconcile-impl`，体验产品后再写新意图；`/idd-help` 随时解释流程。注明不同 Agent 的调用写法不同，例如 Codex 中写 `$add-intent`。
+- **使用**：按一轮开发的顺序列出四步：用 `/add-intent` 写下意图并提交（还没想清楚时可以用 `/imagine` 引导想象），运行 `/reconcile-intp`，运行 `/reconcile-impl`，体验产品后再写新意图；`/idd-help` 随时解释流程。注明不同 Agent 的调用写法不同，例如 Codex 中写 `$add-intent`。
 - **默认位置**：一句话说明 `intents/`、`interpretations/` 和两处基线的默认位置，意图可以覆盖。
 不写 LICENSE 相关内容（LICENSE 不在 IDD 管理范围，见 [仓库布局](../design/layout.md)）。
 ## 验收用例
@@ -27,5 +27,5 @@
 | A-D2 | 打开 `README.md` | 一级标题下有指向 `README.en.md` 的链接。 |
 | A-D3 | 打开 `README.en.md` | 英文；一级标题下有指向 `README.md` 的链接；章节、段落、表格和图表与 `README.md` 一一对应，包括安装与使用一节。 |
 | A-D4 | 点击两个版本中的语言切换链接 | 都能跳到另一个版本。 |
-| A-D5 | 阅读 `README.md` 末尾 | 原型内容之后有“安装与使用”一节，给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，并按顺序列出 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验四步，提到 `/idd-help` 和 Codex 的 `$` 写法。 |
-| A-D6 | 在一个空项目中执行 README 给出的安装命令 | 能安装四个 skill。 |
+| A-D5 | 阅读 `README.md` 末尾 | 原型内容之后有“安装与使用”一节，给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，并按顺序列出 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验四步，第一步提到 `/imagine`，并提到 `/idd-help` 和 Codex 的 `$` 写法。 |
+| A-D6 | 在一个空项目中执行 README 给出的安装命令 | 能安装五个 skill。 |
