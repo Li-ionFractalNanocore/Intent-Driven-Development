@@ -24,7 +24,7 @@ An intent is an assertion, not a question. When the creator asks a question, the
 
 ## One round
 
-1. **Write intents.** State the outcome or constraint in your own words, either by editing the intents directly or with `/add-intent`. Any part of the product works as a starting point: behavior, look, or technology.
+1. **Write intents.** State the outcome or constraint in your own words, by editing the intents directly, with `/add-intent`, or with `/imagine`. Any part of the product works as a starting point: behavior, look, or technology.
 2. **Run `/reconcile-intp`.** The agent hunts contradictions among the intents and asks you to rule on each one, then updates the interpretations to match what changed in the intents since the last run.
 3. **Run `/reconcile-impl`.** Working from the interpretations alone, the agent brings the implementation in line with them and shows verification evidence.
 4. **Try the product.** Add, tighten, or withdraw intents based on what you find, then start the next round.
@@ -34,6 +34,7 @@ An intent is an assertion, not a question. When the creator asks a question, the
 | Skill | Use it when |
 | --- | --- |
 | `/add-intent` | You want to state an intent and let the agent file it verbatim in the right place. |
+| `/imagine` | You have not worked out what you want yet and would like the agent to guide you in picturing the product, then record your own words as intents. |
 | `/reconcile-intp` | The intents changed, or you suspect the interpretations drifted from them. |
 | `/reconcile-impl` | The interpretations changed, or you suspect the product drifted from them. |
 | `/idd-help` | You want this explanation again. |

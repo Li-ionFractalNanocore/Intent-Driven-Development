@@ -203,7 +203,7 @@ Day-to-day reconciliation by default evolves incrementally, anchored on the exis
 
 ## Installation and usage
 
-**Installation**: run the following command in your project root to install the four skills into the current project:
+**Installation**: run the following command in your project root to install the five skills into the current project:
 
 ```bash
 npx skills add Li-ionFractalNanocore/Intent-Driven-Development
@@ -213,7 +213,7 @@ Add `-g` to install them globally for your user. `npx skills` requires Node.js 2
 
 **Usage**: follow the order of one development round:
 
-1. Write intents with `/add-intent` and commit them;
+1. Write intents with `/add-intent` and commit them; if you have not worked it out yet, `/imagine` guides you to picture the product;
 2. Run `/reconcile-intp` to bring the interpretations in line with the changed intents;
 3. Run `/reconcile-impl` to bring the implementation in line with the changed interpretations;
 4. Try the product, then write new intents for the next round.

@@ -203,7 +203,7 @@ flowchart TD
 
 ## 安装与使用
 
-**安装**：在项目根目录运行以下命令，把四个 skill 安装到当前项目：
+**安装**：在项目根目录运行以下命令，把五个 skill 安装到当前项目：
 
 ```bash
 npx skills add Li-ionFractalNanocore/Intent-Driven-Development
@@ -213,7 +213,7 @@ npx skills add Li-ionFractalNanocore/Intent-Driven-Development
 
 **使用**：按一轮开发的顺序进行：
 
-1. 用 `/add-intent` 写下意图并提交；
+1. 用 `/add-intent` 写下意图并提交；还没想清楚时，可以用 `/imagine` 引导你想象产品的样子；
 2. 运行 `/reconcile-intp`，让诠释跟上意图的变化；
 3. 运行 `/reconcile-impl`，让实现跟上诠释的变化；
 4. 体验产品，再写下新的意图，进入下一轮。
