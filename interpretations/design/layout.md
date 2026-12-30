@@ -27,6 +27,7 @@
 - 根目录的 `README.md` 和 `README.en.md`；
 - 根目录 `index.md` 中的 `impl:` 基线。
 
+两级调谐结束时各自提交本轮生成的改动（S-8）：`/reconcile-intp` 提交 `interpretations/` 下的改动，`/reconcile-impl` 提交上面列出的产物。
 `/reconcile-impl` 不改动的文件：
 
 - `intents/` 下的全部文件；
