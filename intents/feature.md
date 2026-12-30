@@ -13,7 +13,7 @@
 /reconcile-intp需要对比上一次调谐后intens的变化，再根据变化调整interpretations中的内容。我觉得应该需要记录上次调谐时的commit id。
 /reconcile-impl的处理对象是interpretations中的内容，不需要考虑intents。
 /reconcile-intp的基线固定在interpretations的目录中的index.md文件记录。/reconcile-impl的固定在项目目录的index.md文件记录。这两个作为默认位置，用户指定可以覆盖。
-没有特殊要求时，调谐结束前的最后一步应该是commit本次调谐生成的变更。
+没有特殊要求时，调谐结束前的最后一步应该是commit本次调谐生成的变更，落实基线。
 
 ## 辅助技能
 
