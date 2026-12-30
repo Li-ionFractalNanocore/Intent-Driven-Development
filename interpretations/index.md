@@ -17,11 +17,11 @@
 | 意图文件 | 对应诠释 |
 | --- | --- |
 | `res/README-proto.md`（`feature.md`、`docs.md` 引用） | requirements/concept.md；requirements/skills.md（S-5、P-*、M-*、H-*、N-2、N-6、I-4、I-9）；requirements/docs.md（D-4、D-7） |
-| `intents/feature.md` | requirements/skills.md（S-1、S-4、S-6、P-4、M-6、N-1、N-9、I-1、I-2）；design/skills.md；design/layout.md（`res/`、两处基线） |
+| `intents/feature.md` | requirements/skills.md（S-1、S-4、S-6、P-4、M-6、N-1、N-9、N-10、I-1、I-2、I-10）；design/skills.md；design/layout.md（`res/`、两处基线） |
 | `intents/tech.md` | requirements/skills.md（S-1、S-7、H-5、A-19、A-20）；design/skills.md（文件格式）；design/layout.md（`agents/openai.yaml`） |
 | `intents/constraint.md` | requirements/skills.md（S-2、S-3、S-4）；design/layout.md（含 `LICENSE`） |
 | `intents/docs.md` | requirements/docs.md（D-1 至 D-8）；design/layout.md（`LICENSE`） |
 
 ## Reconcile baseline
 
-- intp: 953365b8e8460e3db5a9777f1116429729392c54
+- intp: 1cabd3b67d1ca3947dfd2259d297f3edafce99c8
