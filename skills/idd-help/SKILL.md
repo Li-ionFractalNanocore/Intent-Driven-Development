@@ -41,7 +41,7 @@ An intent is an assertion, not a question. When the creator asks a question, the
 
 How you invoke a skill depends on your agent: `/reconcile-intp` in Claude Code, `$reconcile-intp` in Codex.
 
-Each level records the commit it last reconciled against, so the next run looks only at what changed since then. Either level can run on its own and still catch latent drift. Zero changes is a successful reconciliation.
+Each level records the commit it last reconciled against, so the next run looks only at what changed since then. Unless you ask otherwise, each level ends by committing the changes it made, baseline included, which settles the baseline for the next run. Either level can run on its own and still catch latent drift. Zero changes is a successful reconciliation.
 
 ## Defaults
 

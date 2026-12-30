@@ -37,5 +37,12 @@ The skill fixes nothing beyond the defaults. Look for the interpretations in the
 3. **Fix the drift.** Change only the parts that drift. Hold off on flagged interpretations.
 4. **Verify.** Reproduce the key scenarios with tests, runs, or repeatable manual steps, and confirm existing behavior still works.
    Done when: every affected acceptance case has verification evidence.
-5. **Record the baseline.** Set `impl:` to the HEAD commit this round was based on. Create the baseline file or its baseline section if missing. Change only that section and leave the rest of the file alone.
-6. **Report.** List what is verified, what still drifts, what is unverified, and the interpretations you flagged. Zero changes is a successful reconciliation.
+5. **Record the baseline.** If step 1 found no changes to the interpretations or their external files, keep `impl:` as it is: moving it to a HEAD that only your own commits advanced would make every run commit again, and the reconciliation would never settle at zero changes. Otherwise set `impl:` to the HEAD commit this round was based on, not the commit you are about to make. Create the baseline file or its baseline section if missing. Change only that section and leave the rest of the file alone.
+6. **Commit.** Unless the creator asked you not to, or the interpretations say otherwise, commit this round's changes as the last step that touches the repository. Committing is what settles the baseline: the next run reads the committed record. Do not ask for consent first.
+   - Commit only what this round produced: the changes to reconcile outputs, baseline included. Leave out uncommitted changes that predate the round or are unrelated to it, and list them in the report.
+   - If only the baseline moved, commit that one change. If nothing changed at all, do not create an empty commit.
+   - Follow the project's existing commit message conventions.
+   - If the commit fails, for example because a hook rejects it, do not bypass the check. Leave the changes in the working tree and explain why in the report.
+   - If you do not commit, say in the report that the changes and the baseline are uncommitted, and that the baseline is not settled until they are committed.
+   Done when: this round's changes are committed, or the report will say why they are not.
+7. **Report.** List what is verified, what still drifts, what is unverified, the interpretations you flagged, and the commit id or why there is no commit. Zero changes is a successful reconciliation.
