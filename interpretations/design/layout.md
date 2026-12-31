@@ -14,7 +14,7 @@
 | `interpretations/requirements/` | 需求：理念、功能要求、验收用例。 | 现有布局 |
 | `interpretations/design/` | 设计：布局、skill 结构等决定。 | 现有布局 |
 | `index.md` | 项目根目录，`impl:` 基线。 | 意图（`/reconcile-impl` 基线的默认位置） |
-| `skills/<skill 名>/SKILL.md` | 五个 skill 的源文件，位于项目根目录的 `skills/`。 | 意图要求放到项目的 `skills/` 目录；一个 skill 一个目录是 Agent 的决定 |
+| `skills/<skill 名>/SKILL.md` | 八个 skill 的源文件，位于项目根目录的 `skills/`。 | 意图要求放到项目的 `skills/` 目录；一个 skill 一个目录是 Agent 的决定 |
 | `skills/<skill 名>/agents/openai.yaml` | Codex 的调用策略，关闭隐式调用。 | 意图要求兼容 Codex 的 skill 格式；用这个文件是 Agent 的决定，见 [Skill 设计](skills.md#文件格式) |
 | `README.md`、`README.en.md` | 仓库根目录的中英文 README。 | 意图要求生成；放在根目录是 Agent 的决定 |
 | `LICENSE` | 许可证。 | 意图：不在 IDD 管理范围 |
@@ -23,7 +23,7 @@
 
 `/reconcile-impl` 的产物：
 
-- `skills/` 下的五个 skill，每个包括 `SKILL.md` 和 `agents/openai.yaml`；
+- `skills/` 下的八个 skill，每个包括 `SKILL.md` 和 `agents/openai.yaml`；
 - 根目录的 `README.md` 和 `README.en.md`；
 - 根目录 `index.md` 中的 `impl:` 基线。
 

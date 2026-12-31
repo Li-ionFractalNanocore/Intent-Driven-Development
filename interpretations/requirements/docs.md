@@ -19,7 +19,7 @@
 ## 安装与使用一节（Agent 的决定）
 内容依据 [Skill 需求](skills.md) 和 [Skill 设计](../design/skills.md)，保持简短：
 - **安装**：给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，安装到当前项目；加 `-g` 安装到用户全局。注明需要 Node.js（`npx skills` 要求 22.20 或更高版本），以及它支持 Claude Code、Codex 等多种 Agent。
-- **使用**：按一轮开发的顺序列出四步：用 `/add-intent` 写下意图并提交（还没想清楚时可以用 `/imagine` 引导想象），运行 `/reconcile-intp`，运行 `/reconcile-impl`，体验产品后再写新意图；`/idd-help` 随时解释流程。注明不同 Agent 的调用写法不同，例如 Codex 中写 `$add-intent`。
+- **使用**：按一轮开发的顺序列出四步：用 `/add-intent` 写下意图并提交（还没想清楚时可以用 `/imagine` 引导想象），运行 `/reconcile-intp`，运行 `/reconcile-impl`，体验产品后再写新意图；`/idd-help` 随时解释流程。另用一句话介绍三个架构 skill：诠释臃肿时用 `/distill`，诠释描述的架构需要优化时用 `/refactor`，诠释结构乱了时用 `/tidy`，三者只改诠释。注明不同 Agent 的调用写法不同，例如 Codex 中写 `$add-intent`。
 - **默认位置**：一句话说明 `intents/`、`interpretations/` 和两处基线的默认位置，意图可以覆盖。
 ## LICENSE 说明（Agent 的决定）
 意图只要求在 README 最后加 LICENSE 的说明，写法是 Agent 的决定：一句话写明许可证名称并链接到根目录的 `LICENSE` 文件。当前 `LICENSE` 是 MIT 许可证，所以：
@@ -34,6 +34,6 @@
 | A-D2 | 打开 `README.md` | 一级标题下有指向 `README.en.md` 的链接。 |
 | A-D3 | 打开 `README.en.md` | 英文；一级标题下有指向 `README.md` 的链接；章节、段落、表格和图表与 `README.md` 一一对应，包括安装与使用一节。 |
 | A-D4 | 点击两个版本中的语言切换链接 | 都能跳到另一个版本。 |
-| A-D5 | 阅读 `README.md` 末尾 | 原型内容之后有“安装与使用”一节，给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，并按顺序列出 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验四步，第一步提到 `/imagine`，并提到 `/idd-help` 和 Codex 的 `$` 写法。 |
-| A-D6 | 在一个空项目中执行 README 给出的安装命令 | 能安装五个 skill。 |
+| A-D5 | 阅读 `README.md` 末尾 | 原型内容之后有“安装与使用”一节，给出 `npx skills add Li-ionFractalNanocore/Intent-Driven-Development`，并按顺序列出 `/add-intent`、`/reconcile-intp`、`/reconcile-impl`、体验四步，第一步提到 `/imagine`，并提到 `/idd-help`、`/distill`、`/refactor`、`/tidy` 和 Codex 的 `$` 写法。 |
+| A-D6 | 在一个空项目中执行 README 给出的安装命令 | 能安装八个 skill。 |
 | A-D7 | 阅读 `README.md` 和 `README.en.md` 末尾 | 最后一节分别是“许可证”和 “License”，写明 MIT 许可证并链接到 `./LICENSE`，链接可以打开；其后没有其他内容。 |
