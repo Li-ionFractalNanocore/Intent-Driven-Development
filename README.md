@@ -203,7 +203,7 @@ flowchart TD
 
 ## 安装与使用
 
-**安装**：在项目根目录运行以下命令，把五个 skill 安装到当前项目：
+**安装**：在项目根目录运行以下命令，把八个 skill 安装到当前项目：
 
 ```bash
 npx skills add Li-ionFractalNanocore/Intent-Driven-Development
@@ -218,7 +218,7 @@ npx skills add Li-ionFractalNanocore/Intent-Driven-Development
 3. 运行 `/reconcile-impl`，让实现跟上诠释的变化；
 4. 体验产品，再写下新的意图，进入下一轮。
 
-`/idd-help` 随时可以解释整个流程。不同 Agent 的调用写法不同，例如在 Codex 中写 `$add-intent`。
+`/idd-help` 随时可以解释整个流程。诠释臃肿时用 `/distill` 提炼，诠释描述的架构需要优化时用 `/refactor`，诠释的结构乱了时用 `/tidy` 整理；三者只改诠释。不同 Agent 的调用写法不同，例如在 Codex 中写 `$add-intent`。
 
 **默认位置**：意图放在 `intents/`，诠释放在 `interpretations/`，`intp:` 基线记在 `interpretations/index.md`，`impl:` 基线记在项目根目录的 `index.md`；这些默认值都可以在意图中覆盖。
 

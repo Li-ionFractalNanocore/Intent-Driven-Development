@@ -37,7 +37,12 @@ An intent is an assertion, not a question. When the creator asks a question, the
 | `/imagine` | You have not worked out what you want yet. The agent walks you through imagining the product's behavior and form, then records several of your statements as intents. Like `/add-intent`, it checks them against existing intents before writing. |
 | `/reconcile-intp` | The intents changed, or you suspect the interpretations drifted from them. |
 | `/reconcile-impl` | The interpretations changed, or you suspect the product drifted from them. |
+| `/distill` | The interpretations have grown bloated. The agent proposes trimming them to what the intents actually need, flags any behavior that would stop being pinned, and applies only the trims you accept. |
+| `/refactor` | The architecture described in the interpretations needs work. The agent audits all of it, lists every problem, and applies the improvements you pick without changing behavior: requirements and acceptance cases from your intents stay as they are. |
+| `/tidy` | The interpretations themselves are messy. In one pass the agent merges duplicates, reorganizes files and sections, and fixes indexes and links, without changing the meaning of anything. It only reports content problems and names the skill to fix them. |
 | `/idd-help` | You want this explanation again. |
+
+`/distill`, `/refactor`, and `/tidy` change only the interpretations. They are not reconciliation: they leave the baselines alone and offer to commit instead of committing on their own. Run `/reconcile-impl` afterwards to bring the implementation along.
 
 How you invoke a skill depends on your agent: `/reconcile-intp` in Claude Code, `$reconcile-intp` in Codex.
 

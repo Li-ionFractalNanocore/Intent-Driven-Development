@@ -203,7 +203,7 @@ Day-to-day reconciliation by default evolves incrementally, anchored on the exis
 
 ## Installation and usage
 
-**Installation**: run the following command in your project root to install the five skills into the current project:
+**Installation**: run the following command in your project root to install the eight skills into the current project:
 
 ```bash
 npx skills add Li-ionFractalNanocore/Intent-Driven-Development
@@ -218,7 +218,7 @@ Add `-g` to install them globally for your user. `npx skills` requires Node.js 2
 3. Run `/reconcile-impl` to bring the implementation in line with the changed interpretations;
 4. Try the product, then write new intents for the next round.
 
-`/idd-help` explains the whole workflow at any time. Invocation syntax differs between agents; in Codex, for example, you write `$add-intent`.
+`/idd-help` explains the whole workflow at any time. Use `/distill` when the interpretations get bloated, `/refactor` when the architecture they describe needs improving, and `/tidy` when their structure gets messy; all three change only the interpretations. Invocation syntax differs between agents; in Codex, for example, you write `$add-intent`.
 
 **Default locations**: intents live in `intents/`, interpretations in `interpretations/`, the `intp:` baseline in `interpretations/index.md`, and the `impl:` baseline in `index.md` at the project root; your intents can override any of these defaults.
 
